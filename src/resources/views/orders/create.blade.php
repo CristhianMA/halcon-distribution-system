@@ -28,7 +28,7 @@
 
             <div class="col-md-4">
                 <label class="form-label fw-semibold">Consecutive Invoice Number *</label>
-                <input type="number" name="invoice_number" value="{{ old('invoice_number', $nextInvoice) }}" class="form-control" required>
+                <input type="text" value="{{ $nextInvoice }}" class="form-control bg-light text-muted fw-semibold" readonly disabled>
             </div>
 
             <div class="col-md-4">

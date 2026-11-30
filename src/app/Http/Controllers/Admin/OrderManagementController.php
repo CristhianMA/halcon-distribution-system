@@ -52,13 +52,12 @@ class OrderManagementController extends Controller
         return view('orders.create', compact('customers', 'nextInvoice'));
     }
 
-    /**
+/**
      * Guardar pedido nuevo (siempre inicia en "Ordered")
      */
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'invoice_number'   => 'required|integer|unique:orders,invoice_number',
             'customer_number'  => 'required|string|max:20',
             'business_name'    => 'required|string|max:150',
             'tax_data'         => 'required|string',
@@ -66,6 +65,9 @@ class OrderManagementController extends Controller
             'notes'            => 'nullable|string',
             'created_at'       => 'nullable|date',
         ]);
+
+        // Generación automática y segura del número consecutivo en backend
+        $nextInvoice = (Order::withTrashed()->max('invoice_number') ?? 1000) + 1;
 
         $customer = Customer::updateOrCreate(
             ['customer_number' => trim($validated['customer_number'])],
@@ -77,7 +79,7 @@ class OrderManagementController extends Controller
         );
 
         $order = new Order([
-            'invoice_number'   => $validated['invoice_number'],
+            'invoice_number'   => $nextInvoice,
             'customer_id'      => $customer->id,
             'user_id'          => Auth::id(),
             'status'           => 'Ordered',
@@ -95,7 +97,6 @@ class OrderManagementController extends Controller
             ->route('admin.orders.index')
             ->with('success', "Order #{$order->invoice_number} created with status Ordered.");
     }
-
     /**
      * Detalle y edición de pedido
      */
