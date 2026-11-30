@@ -4,7 +4,19 @@
 
 @section('content')
 @php
-    $canEditCustomerAndAddress = auth()->user()->isAdmin() || auth()->user()->hasRole('Sales') || auth()->user()->hasRole('Ventas');
+    $user = auth()->user();
+    $canEditCustomerAndAddress = $user->isAdmin() || $user->hasRole('Sales') || $user->hasRole('Ventas');
+
+    // Estados permitidos según el rol del empleado
+    if ($user->isAdmin()) {
+        $allowedStatuses = ['Ordered', 'In process', 'In route', 'Delivered'];
+    } elseif ($user->hasRole('Warehouse') || $user->hasRole('Almacén') || $user->hasRole('Almacen')) {
+        $allowedStatuses = array_unique([$order->status, 'In process', 'In route']);
+    } elseif ($user->hasRole('Route') || $user->hasRole('Ruta')) {
+        $allowedStatuses = array_unique([$order->status, 'Delivered']);
+    } else {
+        $allowedStatuses = [$order->status];
+    }
 @endphp
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -34,7 +46,7 @@
             <div class="col-md-4">
                 <label class="form-label fw-semibold">Current Order Status *</label>
                 <select name="status" class="form-select fw-semibold" required>
-                    @foreach(['Ordered', 'In process', 'In route', 'Delivered'] as $st)
+                    @foreach($allowedStatuses as $st)
                         <option value="{{ $st }}" {{ $order->status === $st ? 'selected' : '' }}>{{ $st }}</option>
                     @endforeach
                 </select>
