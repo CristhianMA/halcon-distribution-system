@@ -87,7 +87,7 @@ A continuación se presenta el modelo relacional implementado en la base de dato
 
 ---
 
-## Documentación de la API (Evidencia 2 y Evidencia 3)
+## Documentación de la API 
 
 La API está protegida mediante **Laravel Sanctum** (`Authorization: Bearer <TOKEN>`) y el middleware `CheckRole` (`role:...`), devolviendo `401 Unauthenticated` cuando falta el token y `403 Forbidden` cuando el rol no tiene autorización.
 
@@ -124,7 +124,7 @@ La API está protegida mediante **Laravel Sanctum** (`Authorization: Bearer <TOK
 
 ---
 
-## Autenticación de Empleados y Control por Roles (Actividad 13)
+## Autenticación de Empleados y Control por Roles
 
 El registro público (`/register`) se encuentra deshabilitado (`404 Not Found`) para impedir el alta de usuarios externos. El acceso al portal administrativo es exclusivo para personal registrado mediante `/login`.
 
